@@ -103,5 +103,46 @@ public class FileManager {
             return false;
         }
     }
+    // Check login credentials
+    public static boolean checkLogin(String username, String password) {
+
+        File file = new File(FILE_NAME);
+
+        try {
+
+            if (!file.exists()) {
+                return false;
+            }
+
+            Scanner reader = new Scanner(file);
+
+            while (reader.hasNextLine()) {
+
+                String line = reader.nextLine();
+                String[] account = line.split("\\|", 2);
+
+                if (account.length == 2) {
+
+                    String savedUsername = decrypt(account[0]);
+                    String savedPassword = decrypt(account[1]);
+
+                    if (savedUsername.equals(username)
+                            && savedPassword.equals(password)) {
+
+                        reader.close();
+                        return true;
+                    }
+                }
+            }
+
+            reader.close();
+
+        } catch (IOException e) {
+
+            System.out.println("File error: " + e.getMessage());
+        }
+
+        return false;
+    }
 
 }
