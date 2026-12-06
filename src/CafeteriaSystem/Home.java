@@ -78,7 +78,20 @@ public class Home extends javax.swing.JFrame {
 
     private void logoutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutBtnActionPerformed
 
-    
+    int choice = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to logout?",
+            "Logout",
+            JOptionPane.YES_NO_OPTION
+    );
+
+    if (choice == JOptionPane.YES_OPTION) {
+
+        FileManager.currentUser = "";
+
+        new login().setVisible(true);
+        this.dispose();
+    }
 
     }//GEN-LAST:event_logoutBtnActionPerformed
 
