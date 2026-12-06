@@ -35,5 +35,44 @@ public class FileManager {
 
         return new String(characters);
     }
+    
+    // Check if username already exists
+    public static boolean usernameExists(String username) {
+
+        File file = new File(FILE_NAME);
+
+        try {
+
+            if (!file.exists()) {
+                file.createNewFile();
+                return false;
+            }
+
+            Scanner reader = new Scanner(file);
+
+            while (reader.hasNextLine()) {
+
+                String line = reader.nextLine();
+                String[] account = line.split("\\|", 2);
+
+                if (account.length == 2) {
+
+                    String savedUsername = decrypt(account[0]);
+
+                    if (savedUsername.equals(username)) {
+                        reader.close();
+                        return true;
+                    }
+                }
+            }
+
+            reader.close();
+
+        } catch (IOException e) {
+            System.out.println("File error: " + e.getMessage());
+        }
+
+        return false;
+    }
 
 }
