@@ -77,7 +77,31 @@ public class login extends javax.swing.JFrame {
 
     private void loginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginBtnActionPerformed
 
-    
+    String username = nameField.getText().trim();
+    String password = new String(passField.getPassword());
+
+    if (username.isEmpty() || password.isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,
+                "Please enter your username and password.");
+
+    } else if (FileManager.checkLogin(username, password)) {
+
+        // Remember the logged-in user
+        FileManager.currentUser = username;
+
+        JOptionPane.showMessageDialog(this,
+                "Login successful! Welcome " + username + ".");
+
+        new Home().setVisible(true);
+        this.dispose();
+
+    } else {
+
+        JOptionPane.showMessageDialog(this,
+                "Incorrect username or password.");
+
+    }
         
     }//GEN-LAST:event_loginBtnActionPerformed
 
