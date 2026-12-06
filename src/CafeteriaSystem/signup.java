@@ -93,8 +93,14 @@ public class signup extends javax.swing.JFrame {
                 "Passwords do not match.");
 
     }
-    
-    
+    // Check existing username
+    else if (FileManager.usernameExists(username)) {
+
+        JOptionPane.showMessageDialog(this,
+                "Username already exists.");
+
+    } 
+
 
     
     }//GEN-LAST:event_createBtnActionPerformed
