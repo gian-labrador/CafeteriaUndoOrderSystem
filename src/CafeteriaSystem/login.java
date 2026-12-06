@@ -18,7 +18,7 @@ public class login extends javax.swing.JFrame {
         nameField = new javax.swing.JTextField();
         passField = new javax.swing.JPasswordField();
         loginBtn = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
+        createaccBtn = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -48,9 +48,9 @@ public class login extends javax.swing.JFrame {
         loginBtn.addActionListener(this::loginBtnActionPerformed);
         MainBG.add(loginBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 420, 90, 30));
 
-        jButton1.setText("Create Account");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        MainBG.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 540, 150, 30));
+        createaccBtn.setText("Create Account");
+        createaccBtn.addActionListener(this::createaccBtnActionPerformed);
+        MainBG.add(createaccBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 540, 150, 30));
 
         jLabel1.setText("Enter Username:");
         MainBG.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 260, 260, -1));
@@ -105,11 +105,12 @@ public class login extends javax.swing.JFrame {
         
     }//GEN-LAST:event_loginBtnActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void createaccBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createaccBtnActionPerformed
 
-    
+    new signup().setVisible(true);
+    this.dispose();
         
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_createaccBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -139,7 +140,7 @@ public class login extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel HeaderBG;
     private javax.swing.JPanel MainBG;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton createaccBtn;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
