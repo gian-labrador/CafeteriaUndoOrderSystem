@@ -87,6 +87,7 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         searchLabel = new javax.swing.JLabel();
         searchButton = new javax.swing.JButton();
+        homeBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -129,7 +130,7 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         menuTable.setSelectionForeground(new java.awt.Color(255, 255, 204));
         jScrollPane1.setViewportView(menuTable);
 
-        MainBG.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 200, 460, 370));
+        MainBG.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 190, 460, 380));
 
         orderTable.setBackground(new java.awt.Color(255, 255, 204));
         orderTable.setFont(new java.awt.Font("Cambria", 0, 14)); // NOI18N
@@ -255,6 +256,10 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         HeaderBG.add(searchButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(990, 40, 70, 30));
 
         MainBG.add(HeaderBG, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1090, 90));
+
+        homeBtn.setText("Home");
+        homeBtn.addActionListener(this::homeBtnActionPerformed);
+        MainBG.add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 110, 90, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -437,6 +442,13 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_nameFieldActionPerformed
 
+    private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
+
+    new Home().setVisible(true);
+    this.dispose();
+    
+    }//GEN-LAST:event_homeBtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -466,6 +478,7 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
     private javax.swing.JPanel HeaderBG;
     private javax.swing.JPanel MainBG;
     private javax.swing.JButton addButton;
+    private javax.swing.JButton homeBtn;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
