@@ -75,6 +75,16 @@ public class signup extends javax.swing.JFrame {
 
     private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
     
+    String username = usernameField.getText().trim();
+    String password = new String(passwordField.getPassword());
+    String confirm = new String(confirmpasswordField.getPassword());
+
+    // Check empty fields
+    if (username.isEmpty() || password.isEmpty() || confirm.isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,
+                "Please fill in all fields.");
+        
     
     
     }//GEN-LAST:event_createBtnActionPerformed
