@@ -71,8 +71,7 @@ public class Home extends javax.swing.JFrame {
     private void orderBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_orderBtnActionPerformed
     
     new CafeteriaUndoOrderSystem().setVisible(true);
-    this.dispose();   
-    }  
+    this.dispose();     
 
     }//GEN-LAST:event_orderBtnActionPerformed
 
