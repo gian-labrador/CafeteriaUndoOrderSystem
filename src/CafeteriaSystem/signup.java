@@ -118,7 +118,8 @@ public class signup extends javax.swing.JFrame {
 
     private void loginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginBtnActionPerformed
     
-    
+    new login().setVisible(true);
+    this.dispose();
     
     }//GEN-LAST:event_loginBtnActionPerformed
 
