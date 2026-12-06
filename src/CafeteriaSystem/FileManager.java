@@ -74,5 +74,34 @@ public class FileManager {
 
         return false;
     }
+    // Save a new account
+    public static boolean saveUser(String username, String password) {
+
+        File file = new File(FILE_NAME);
+
+        try {
+
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+
+            FileWriter writer = new FileWriter(file, true);
+
+            String encryptedUsername = encrypt(username);
+            String encryptedPassword = encrypt(password);
+
+            writer.write(encryptedUsername + "|" 
+                    + encryptedPassword + "\n");
+
+            writer.close();
+
+            return true;
+
+        } catch (IOException e) {
+
+            System.out.println("File error: " + e.getMessage());
+            return false;
+        }
+    }
 
 }
