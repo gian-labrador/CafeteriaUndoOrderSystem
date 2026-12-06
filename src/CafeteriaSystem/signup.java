@@ -85,7 +85,17 @@ public class signup extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this,
                 "Please fill in all fields.");
         
+    } 
+    // Check password confirmation
+    else if (!password.equals(confirm)) {
+
+        JOptionPane.showMessageDialog(this,
+                "Passwords do not match.");
+
+    }
     
+    
+
     
     }//GEN-LAST:event_createBtnActionPerformed
 
