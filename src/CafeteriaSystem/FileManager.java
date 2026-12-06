@@ -24,5 +24,16 @@ public class FileManager {
 
         return new String(characters);
     }
+    // Decrypt the encrypted message
+    public static String decrypt(String message) {
+
+        char[] characters = message.toCharArray();
+
+        for (int i = 0; i < characters.length; i++) {
+            characters[i] = (char) (characters[i] - KEY);
+        }
+
+        return new String(characters);
+    }
 
 }
