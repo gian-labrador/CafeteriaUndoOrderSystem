@@ -8,5 +8,21 @@ import java.util.Scanner;
 
 public class FileManager {
     
-    
+    private static final String FILE_NAME = "users.txt";
+    private static final int KEY = 6;
+
+    public static String currentUser = "";
+
+    // Encrypt using Caesar Cipher
+    public static String encrypt(String message) {
+
+        char[] characters = message.toCharArray();
+
+        for (int i = 0; i < characters.length; i++) {
+            characters[i] = (char) (characters[i] + KEY);
+        }
+
+        return new String(characters);
+    }
+
 }
