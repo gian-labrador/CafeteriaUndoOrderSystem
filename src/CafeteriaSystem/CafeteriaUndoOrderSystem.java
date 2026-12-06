@@ -87,7 +87,6 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         searchLabel = new javax.swing.JLabel();
         searchButton = new javax.swing.JButton();
-        jLabel3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -130,7 +129,7 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         menuTable.setSelectionForeground(new java.awt.Color(255, 255, 204));
         jScrollPane1.setViewportView(menuTable);
 
-        MainBG.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 220, 460, 370));
+        MainBG.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 200, 460, 370));
 
         orderTable.setBackground(new java.awt.Color(255, 255, 204));
         orderTable.setFont(new java.awt.Font("Cambria", 0, 14)); // NOI18N
@@ -150,7 +149,7 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         orderTable.setSelectionForeground(new java.awt.Color(255, 255, 204));
         jScrollPane2.setViewportView(orderTable);
 
-        MainBG.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 200, 270, 360));
+        MainBG.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 170, 270, 360));
 
         addButton.setBackground(new java.awt.Color(0, 204, 0));
         addButton.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -158,7 +157,7 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         addButton.setText("Add");
         addButton.setBorder(null);
         addButton.addActionListener(this::addButtonActionPerformed);
-        MainBG.add(addButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 590, 90, 30));
+        MainBG.add(addButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 570, 90, 30));
 
         removeButton.setBackground(new java.awt.Color(255, 0, 0));
         removeButton.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -166,7 +165,7 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         removeButton.setText("Remove");
         removeButton.setBorder(null);
         removeButton.addActionListener(this::removeButtonActionPerformed);
-        MainBG.add(removeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 590, 90, 30));
+        MainBG.add(removeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 570, 90, 30));
 
         undoButton.setBackground(new java.awt.Color(0, 153, 255));
         undoButton.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -174,55 +173,55 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         undoButton.setText("Undo");
         undoButton.setBorder(null);
         undoButton.addActionListener(this::undoButtonActionPerformed);
-        MainBG.add(undoButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 590, 90, 30));
+        MainBG.add(undoButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 570, 90, 30));
 
         nameField.setBackground(new java.awt.Color(255, 255, 204));
         nameField.setBorder(null);
         nameField.addActionListener(this::nameFieldActionPerformed);
-        MainBG.add(nameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 230, 130, 20));
+        MainBG.add(nameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 220, 130, 20));
 
         priceField.setBackground(new java.awt.Color(255, 255, 204));
         priceField.setBorder(null);
         priceField.addActionListener(this::priceFieldActionPerformed);
-        MainBG.add(priceField, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 330, 130, 20));
+        MainBG.add(priceField, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 290, 130, 20));
 
         nameLabel.setFont(new java.awt.Font("Cambria", 0, 14)); // NOI18N
         nameLabel.setForeground(new java.awt.Color(102, 51, 0));
         nameLabel.setText("Item:");
-        MainBG.add(nameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 210, 70, -1));
+        MainBG.add(nameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 200, 70, -1));
 
         priceLabel.setFont(new java.awt.Font("Cambria", 0, 14)); // NOI18N
         priceLabel.setForeground(new java.awt.Color(102, 51, 0));
         priceLabel.setText("Price:");
-        MainBG.add(priceLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 310, 70, -1));
+        MainBG.add(priceLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 270, 70, -1));
 
         totalLabel.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 14)); // NOI18N
         totalLabel.setForeground(new java.awt.Color(102, 51, 0));
         totalLabel.setText("Total: ₱0.00");
-        MainBG.add(totalLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 430, 130, 30));
+        MainBG.add(totalLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 380, 130, 30));
 
         statusLabel.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 14)); // NOI18N
         statusLabel.setForeground(new java.awt.Color(102, 51, 0));
         statusLabel.setText("Ready.");
-        MainBG.add(statusLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 500, 210, 20));
+        MainBG.add(statusLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 490, 210, 20));
 
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 1, 24)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 51, 0));
         jLabel2.setText("your order is Here!");
-        MainBG.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 160, 230, 30));
+        MainBG.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 130, 230, 30));
 
         jLabel4.setFont(new java.awt.Font("Cambria", 1, 48)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 51));
         jLabel4.setText("Menu");
-        MainBG.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 160, 130, 40));
+        MainBG.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 130, 130, 40));
 
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/CafeteriaSystem/download1.jpg"))); // NOI18N
         jLabel5.setText("jLabel5");
-        MainBG.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 140, 480, 480));
+        MainBG.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 110, 480, 480));
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/CafeteriaSystem/download.jpg"))); // NOI18N
         jLabel6.setText("jLabel5");
-        MainBG.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 140, 290, 430));
+        MainBG.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 110, 290, 430));
 
         HeaderBG.setBackground(new java.awt.Color(153, 0, 0));
         HeaderBG.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -230,22 +229,22 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         titleLabel.setFont(new java.awt.Font("Segoe UI Black", 0, 48)); // NOI18N
         titleLabel.setForeground(new java.awt.Color(255, 255, 51));
         titleLabel.setText("Cafeteria Order System");
-        HeaderBG.add(titleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, -1, 80));
+        HeaderBG.add(titleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 0, -1, 80));
 
         searchField.setBackground(new java.awt.Color(153, 0, 0));
         searchField.setForeground(new java.awt.Color(255, 255, 255));
         searchField.setBorder(null);
         searchField.addActionListener(this::searchFieldActionPerformed);
-        HeaderBG.add(searchField, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 40, 260, 20));
+        HeaderBG.add(searchField, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 40, 260, 20));
 
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("________________________________________________________");
-        HeaderBG.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 40, 290, 30));
+        HeaderBG.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 40, 290, 30));
 
         searchLabel.setFont(new java.awt.Font("Cambria", 1, 14)); // NOI18N
         searchLabel.setForeground(new java.awt.Color(255, 255, 255));
         searchLabel.setText("Search :");
-        HeaderBG.add(searchLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 40, 60, 20));
+        HeaderBG.add(searchLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 40, 60, 20));
 
         searchButton.setBackground(new java.awt.Color(255, 51, 0));
         searchButton.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -255,24 +254,17 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         searchButton.addActionListener(this::searchButtonActionPerformed);
         HeaderBG.add(searchButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(990, 40, 70, 30));
 
-        MainBG.add(HeaderBG, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1090, 100));
-
-        jLabel3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/CafeteriaSystem/yellow.jpg"))); // NOI18N
-        jLabel3.setText("jLabel3");
-        MainBG.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1090, 660));
+        MainBG.add(HeaderBG, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1090, 90));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(MainBG, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(MainBG, javax.swing.GroupLayout.PREFERRED_SIZE, 1084, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(MainBG, javax.swing.GroupLayout.PREFERRED_SIZE, 660, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(MainBG, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -476,7 +468,6 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
     private javax.swing.JButton addButton;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;

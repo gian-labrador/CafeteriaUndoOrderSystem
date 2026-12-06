@@ -7,7 +7,6 @@ public class DrinkItem extends OrderItem{
         super(name, price);
     }
     
-    @Override
     public String getCategory() {
         return "Drink";
     }  
