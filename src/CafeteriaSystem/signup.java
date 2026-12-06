@@ -99,10 +99,21 @@ public class signup extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this,
                 "Username already exists.");
 
-    } 
+    }
+    // Save account
+    else if (FileManager.saveUser(username, password)) {
 
+        JOptionPane.showMessageDialog(this,
+                "Account created successfully!");
 
-    
+        new login().setVisible(true);
+        this.dispose();
+
+    } else {
+
+        JOptionPane.showMessageDialog(this,
+                "Unable to save account. Please try again.");
+    }  
     }//GEN-LAST:event_createBtnActionPerformed
 
     private void loginBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginBtnActionPerformed
