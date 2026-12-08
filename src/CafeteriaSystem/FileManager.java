@@ -1,9 +1,10 @@
 package CafeteriaSystem;
 
-import javax.swing.JOptionPane;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.Scanner;
 
 public class FileManager {
@@ -13,136 +14,73 @@ public class FileManager {
 
     public static String currentUser = "";
 
-    // Encrypt using Caesar Cipher
+    // Caesar shift, then Base64 so the result never contains '|' or newlines
     public static String encrypt(String message) {
-
-        char[] characters = message.toCharArray();
-
-        for (int i = 0; i < characters.length; i++) {
-            characters[i] = (char) (characters[i] + KEY);
+        char[] c = message.toCharArray();
+        for (int i = 0; i < c.length; i++) {
+            c[i] = (char) (c[i] + KEY);
         }
-
-        return new String(characters);
+        return Base64.getEncoder()
+                .encodeToString(new String(c).getBytes(StandardCharsets.UTF_8));
     }
-    // Decrypt the encrypted message
+
     public static String decrypt(String message) {
-
-        char[] characters = message.toCharArray();
-
-        for (int i = 0; i < characters.length; i++) {
-            characters[i] = (char) (characters[i] - KEY);
-        }
-
-        return new String(characters);
-    }
-    
-    // Check if username already exists
-    public static boolean usernameExists(String username) {
-
-        File file = new File(FILE_NAME);
-
         try {
-
-            if (!file.exists()) {
-                file.createNewFile();
-                return false;
+            String shifted = new String(
+                    Base64.getDecoder().decode(message), StandardCharsets.UTF_8);
+            char[] c = shifted.toCharArray();
+            for (int i = 0; i < c.length; i++) {
+                c[i] = (char) (c[i] - KEY);
             }
+            return new String(c);
+        } catch (IllegalArgumentException e) {
+            return "";
+        }
+    }
 
-            Scanner reader = new Scanner(file);
+    public static boolean usernameExists(String username) {
+        File file = new File(FILE_NAME);
+        if (!file.exists()) return false;
 
+        try (Scanner reader = new Scanner(file, "UTF-8")) {
             while (reader.hasNextLine()) {
-
-                String line = reader.nextLine();
-                String[] account = line.split("\\|", 2);
-
-                if (account.length == 2) {
-
-                    String savedUsername = decrypt(account[0]);
-
-                    if (savedUsername.equals(username)) {
-                        reader.close();
-                        return true;
-                    }
+                String[] account = reader.nextLine().split("\\|", 2);
+                if (account.length == 2 && decrypt(account[0]).equals(username)) {
+                    return true;
                 }
             }
-
-            reader.close();
-
         } catch (IOException e) {
             System.out.println("File error: " + e.getMessage());
         }
-
         return false;
     }
-    // Save a new account
+
     public static boolean saveUser(String username, String password) {
-
-        File file = new File(FILE_NAME);
-
-        try {
-
-            if (!file.exists()) {
-                file.createNewFile();
-            }
-
-            FileWriter writer = new FileWriter(file, true);
-
-            String encryptedUsername = encrypt(username);
-            String encryptedPassword = encrypt(password);
-
-            writer.write(encryptedUsername + "|" 
-                    + encryptedPassword + "\n");
-
-            writer.close();
-
+        try (FileWriter writer = new FileWriter(new File(FILE_NAME), true)) {
+            writer.write(encrypt(username) + "|" + encrypt(password) + "\n");
             return true;
-
         } catch (IOException e) {
-
             System.out.println("File error: " + e.getMessage());
             return false;
         }
     }
-    // Check login credentials
+
     public static boolean checkLogin(String username, String password) {
-
         File file = new File(FILE_NAME);
+        if (!file.exists()) return false;
 
-        try {
-
-            if (!file.exists()) {
-                return false;
-            }
-
-            Scanner reader = new Scanner(file);
-
+        try (Scanner reader = new Scanner(file, "UTF-8")) {
             while (reader.hasNextLine()) {
-
-                String line = reader.nextLine();
-                String[] account = line.split("\\|", 2);
-
-                if (account.length == 2) {
-
-                    String savedUsername = decrypt(account[0]);
-                    String savedPassword = decrypt(account[1]);
-
-                    if (savedUsername.equals(username)
-                            && savedPassword.equals(password)) {
-
-                        reader.close();
-                        return true;
-                    }
+                String[] account = reader.nextLine().split("\\|", 2);
+                if (account.length == 2
+                        && decrypt(account[0]).equals(username)
+                        && decrypt(account[1]).equals(password)) {
+                    return true;
                 }
             }
-
-            reader.close();
-
         } catch (IOException e) {
-
             System.out.println("File error: " + e.getMessage());
         }
-
         return false;
     }
-
 }

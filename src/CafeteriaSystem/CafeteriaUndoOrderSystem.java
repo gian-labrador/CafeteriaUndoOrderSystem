@@ -1,73 +1,119 @@
 package CafeteriaSystem;
+
+import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+
 public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
     
+    
     private manageOrder manager = new manageOrder();
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CafeteriaUndoOrderSystem.class.getName());
+
+    private DefaultListModel<String> menuModel;
+    private DefaultListModel<String> orderModel;
 
     public CafeteriaUndoOrderSystem() {
+        
         initComponents();
-        refreshMenuTable();
-        refreshTable();
+        setupScreen();
+        refreshMenuList();
+        refreshOrderList();
     }
-    
-    private void refreshTable() {
 
-        javax.swing.table.DefaultTableModel model =
-        (javax.swing.table.DefaultTableModel)
-        orderTable.getModel();
+    private void setupScreen() {
 
-    model.setRowCount(0);
+        // Create models for the existing NetBeans JLists
+        menuModel = new DefaultListModel<>();
+        orderModel = new DefaultListModel<>();
 
-    for (int i = 0; i < manager.getOrderCount(); i++) {
+        // Use the JLists already created in Design
+        menulist1.setModel(menuModel);
+        orderlist1.setModel(orderModel);
 
-        OrderItem item = manager.getOrder(i);
+        // Set fonts
+        menulist1.setFont(new java.awt.Font("Nirmala UI", 0, 14));
+        orderlist1.setFont(new java.awt.Font("Nirmala UI", 0, 14));
 
-        Object[] row = {
-            item.getName(),
-            item.getCategory(),
-            String.format("₱%.2f", item.getPrice())
-        };
+        // Allow only one selection
+        menulist1.setSelectionMode(
+            ListSelectionModel.SINGLE_SELECTION
+        );
 
-        model.addRow(row);
+        orderlist1.setSelectionMode(
+            ListSelectionModel.SINGLE_SELECTION
+        );
+
+        // Display selected menu item
+        menulist1.addListSelectionListener(e -> {
+
+            if (!e.getValueIsAdjusting()) {
+
+                int index = menulist1.getSelectedIndex();
+
+                if (index != -1) {
+
+                    OrderItem item = manager.getMenuItem(index);
+
+                    if (item != null) {
+                        nameField.setText(item.getName());
+                        priceField.setText(
+                            String.format("%.2f", item.getPrice())
+                        );
+                    }
+                }
+            }
+        });
+
+        statusLabel.setText("Ready.");
     }
+
+    // Display available menu items
+    private void refreshMenuList() {
+
+        menuModel.clear();
+
+        for (int i = 0; i < manager.getMenuCount(); i++) {
+
+            OrderItem item = manager.getMenuItem(i);
+
+            if (item != null) {
+
+                menuModel.addElement(
+                    item.getName() + " - ₱" +
+                    String.format("%.2f", item.getPrice())
+                );
+            }
+        }
+    }
+
+    // Display customer orders
+    private void refreshOrderList() {
+
+        javax.swing.DefaultListModel<String> model =
+            new javax.swing.DefaultListModel<>();
+
+            for (int i = 0; i < manager.getOrderCount(); i++) {
+
+            OrderItem item = manager.getOrder(i);
+
+            model.addElement(
+                item.getName() + " - ₱" +
+                String.format("%.2f", item.getPrice())
+            );
+        }
+
+    orderlist1.setModel(model);
 
     totalLabel.setText(
         String.format("Total: ₱%.2f", manager.getTotal())
     );
-}
-    
-    private void refreshMenuTable() {
-
-    javax.swing.table.DefaultTableModel model =
-        (javax.swing.table.DefaultTableModel)
-        menuTable.getModel();
-
-    model.setRowCount(0);
-
-    for (int i = 0; i < manager.getMenuCount(); i++) {
-
-        OrderItem item = manager.getMenuItem(i);
-
-        Object[] row = {
-            item.getName(),
-            item.getCategory(),
-            String.format("₱%.2f", item.getPrice())
-        };
-
-        model.addRow(row);
     }
-}
     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         MainBG = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        menuTable = new javax.swing.JTable();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        orderTable = new javax.swing.JTable();
         addButton = new javax.swing.JButton();
         removeButton = new javax.swing.JButton();
         undoButton = new javax.swing.JButton();
@@ -77,6 +123,10 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         priceLabel = new javax.swing.JLabel();
         totalLabel = new javax.swing.JLabel();
         statusLabel = new javax.swing.JLabel();
+        menuScroll = new javax.swing.JScrollPane();
+        menulist1 = new javax.swing.JList<>();
+        orderScroll = new javax.swing.JScrollPane();
+        orderlist1 = new javax.swing.JList<>();
         jLabel2 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -88,69 +138,13 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         searchLabel = new javax.swing.JLabel();
         searchButton = new javax.swing.JButton();
         homeBtn = new javax.swing.JButton();
+        jLabel3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         MainBG.setBackground(new java.awt.Color(255, 255, 204));
+        MainBG.setMinimumSize(new java.awt.Dimension(1050, 620));
         MainBG.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        menuTable.setBackground(new java.awt.Color(255, 255, 204));
-        menuTable.setFont(new java.awt.Font("Cambria", 0, 14)); // NOI18N
-        menuTable.setForeground(new java.awt.Color(0, 51, 51));
-        menuTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {"Rice", "Food", "₱15.00"},
-                {"Fried Chicken", "Food", "₱45.00"},
-                {"Adobo", "Food", "₱30.00"},
-                {"Pancit", "Food", "₱25.00"},
-                {"Lumpia", "Food", "₱10.00"},
-                {"Hotdog", "Food", "₱10.00"},
-                {"Nuggets", "Food", "₱15.00"},
-                {"Egg", "Food", "₱10.00"},
-                {"Sisig", "Food", "₱35.00"},
-                {"Siomai", "Food", "₱20.00"},
-                {"Burger", "Food", "₱30.00"},
-                {"Buko Juice", "Drink", "₱25.00"},
-                {"Buko Pandan", "Drink", "₱10.00"},
-                {"Gulaman", "Drink", "₱15.00"},
-                {"Juicy Lemon", "Drink", "₱25.00"},
-                {"Coca Cola", "Drink", "₱25.00"},
-                {"Pineapple Juice", "Drink", "₱20.00"},
-                {"Lemonade", "Drink", "₱15.00"},
-                {"Chuckie", "Drink", "₱25.00"},
-                {"Minute Maid", "Drink", "₱15.00"},
-                {"Mango Shake", "Drink", "₱10.00"},
-                {"Water", "Drink", "₱5.00"}
-            },
-            new String [] {
-                "Items", "Category", "Price"
-            }
-        ));
-        menuTable.setSelectionBackground(new java.awt.Color(0, 102, 102));
-        menuTable.setSelectionForeground(new java.awt.Color(255, 255, 204));
-        jScrollPane1.setViewportView(menuTable);
-
-        MainBG.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 190, 460, 380));
-
-        orderTable.setBackground(new java.awt.Color(255, 255, 204));
-        orderTable.setFont(new java.awt.Font("Cambria", 0, 14)); // NOI18N
-        orderTable.setForeground(new java.awt.Color(0, 51, 51));
-        orderTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
-            },
-            new String [] {
-                "Item", "Category", "Price"
-            }
-        ));
-        orderTable.setSelectionBackground(new java.awt.Color(0, 102, 102));
-        orderTable.setSelectionForeground(new java.awt.Color(255, 255, 204));
-        jScrollPane2.setViewportView(orderTable);
-
-        MainBG.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 170, 270, 360));
 
         addButton.setBackground(new java.awt.Color(0, 204, 0));
         addButton.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -158,7 +152,7 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         addButton.setText("Add");
         addButton.setBorder(null);
         addButton.addActionListener(this::addButtonActionPerformed);
-        MainBG.add(addButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 570, 90, 30));
+        MainBG.add(addButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 560, 70, 30));
 
         removeButton.setBackground(new java.awt.Color(255, 0, 0));
         removeButton.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -166,7 +160,7 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         removeButton.setText("Remove");
         removeButton.setBorder(null);
         removeButton.addActionListener(this::removeButtonActionPerformed);
-        MainBG.add(removeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 570, 90, 30));
+        MainBG.add(removeButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 560, 70, 30));
 
         undoButton.setBackground(new java.awt.Color(0, 153, 255));
         undoButton.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -174,55 +168,76 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         undoButton.setText("Undo");
         undoButton.setBorder(null);
         undoButton.addActionListener(this::undoButtonActionPerformed);
-        MainBG.add(undoButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 570, 90, 30));
+        MainBG.add(undoButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 560, 70, 30));
 
+        nameField.setEditable(false);
         nameField.setBackground(new java.awt.Color(255, 255, 204));
         nameField.setBorder(null);
         nameField.addActionListener(this::nameFieldActionPerformed);
-        MainBG.add(nameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 220, 130, 20));
+        MainBG.add(nameField, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 180, 190, 20));
 
+        priceField.setEditable(false);
         priceField.setBackground(new java.awt.Color(255, 255, 204));
         priceField.setBorder(null);
         priceField.addActionListener(this::priceFieldActionPerformed);
-        MainBG.add(priceField, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 290, 130, 20));
+        MainBG.add(priceField, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 220, 190, 20));
 
         nameLabel.setFont(new java.awt.Font("Cambria", 0, 14)); // NOI18N
         nameLabel.setForeground(new java.awt.Color(102, 51, 0));
         nameLabel.setText("Item:");
-        MainBG.add(nameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 200, 70, -1));
+        MainBG.add(nameLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 180, 60, -1));
 
         priceLabel.setFont(new java.awt.Font("Cambria", 0, 14)); // NOI18N
         priceLabel.setForeground(new java.awt.Color(102, 51, 0));
         priceLabel.setText("Price:");
-        MainBG.add(priceLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 270, 70, -1));
+        MainBG.add(priceLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 220, 70, -1));
 
-        totalLabel.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 14)); // NOI18N
+        totalLabel.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 25)); // NOI18N
         totalLabel.setForeground(new java.awt.Color(102, 51, 0));
         totalLabel.setText("Total: ₱0.00");
-        MainBG.add(totalLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 380, 130, 30));
+        MainBG.add(totalLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 450, 180, 40));
 
         statusLabel.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 14)); // NOI18N
         statusLabel.setForeground(new java.awt.Color(102, 51, 0));
         statusLabel.setText("Ready.");
-        MainBG.add(statusLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 490, 210, 20));
+        MainBG.add(statusLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 530, 290, 30));
+
+        menulist1.setBorder(null);
+        menulist1.setFont(new java.awt.Font("Nirmala UI", 0, 18)); // NOI18N
+        menulist1.setForeground(new java.awt.Color(51, 0, 0));
+        menulist1.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Rice, 15.00", "Fried Chicken, 45.00", "Adobo, 30.00", "Pancit Bihon, 25.00", "Lumpia, 10.00", "Hotdog, 10.00", "Nuggets, 15.00", "Egg, 10.00", "Sisig, 35.00", "Siomai, 20.00", "Burger, 30.00", " ", "Buko Juice, 25.00", "Buko Pandan, 10.00", "Gulaman Drink, 15.00", "Juicy Lemon, 25.00", "Coca Cola, 25.00", "Pineapple Juice, 25.00", "Lemonade, 25.00", "Chuckie, 20.00", "Minute Maid, 20.00", "Mango Shake, 20.00", "Water, 10.00" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        menuScroll.setViewportView(menulist1);
+
+        MainBG.add(menuScroll, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 180, 390, 390));
+
+        orderlist1.setBorder(null);
+        orderlist1.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
+        orderlist1.setForeground(new java.awt.Color(51, 0, 0));
+        orderScroll.setViewportView(orderlist1);
+
+        MainBG.add(orderScroll, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 180, 270, 340));
 
         jLabel2.setFont(new java.awt.Font("Comic Sans MS", 1, 24)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 51, 0));
         jLabel2.setText("your order is Here!");
-        MainBG.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 130, 230, 30));
+        MainBG.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 140, 230, 30));
 
-        jLabel4.setFont(new java.awt.Font("Cambria", 1, 48)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Cambria", 1, 36)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 51));
         jLabel4.setText("Menu");
-        MainBG.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 130, 130, 40));
+        MainBG.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 130, 100, 40));
 
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/CafeteriaSystem/download1.jpg"))); // NOI18N
         jLabel5.setText("jLabel5");
-        MainBG.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 110, 480, 480));
+        MainBG.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 110, 430, 480));
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/CafeteriaSystem/download.jpg"))); // NOI18N
         jLabel6.setText("jLabel5");
-        MainBG.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 110, 290, 430));
+        MainBG.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 120, 290, 410));
 
         HeaderBG.setBackground(new java.awt.Color(153, 0, 0));
         HeaderBG.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -230,46 +245,51 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
         titleLabel.setFont(new java.awt.Font("Segoe UI Black", 0, 48)); // NOI18N
         titleLabel.setForeground(new java.awt.Color(255, 255, 51));
         titleLabel.setText("Cafeteria Order System");
-        HeaderBG.add(titleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 0, -1, 80));
+        HeaderBG.add(titleLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 0, -1, 90));
 
         searchField.setBackground(new java.awt.Color(153, 0, 0));
         searchField.setForeground(new java.awt.Color(255, 255, 255));
         searchField.setBorder(null);
         searchField.addActionListener(this::searchFieldActionPerformed);
-        HeaderBG.add(searchField, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 40, 260, 20));
+        HeaderBG.add(searchField, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 30, 250, 20));
 
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("________________________________________________________");
-        HeaderBG.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 40, 290, 30));
+        jLabel1.setText("____________________________________________________");
+        HeaderBG.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 30, 280, 30));
 
-        searchLabel.setFont(new java.awt.Font("Cambria", 1, 14)); // NOI18N
+        searchLabel.setFont(new java.awt.Font("Cambria", 1, 12)); // NOI18N
         searchLabel.setForeground(new java.awt.Color(255, 255, 255));
         searchLabel.setText("Search :");
-        HeaderBG.add(searchLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 40, 60, 20));
+        HeaderBG.add(searchLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 30, 60, 20));
 
         searchButton.setBackground(new java.awt.Color(255, 51, 0));
-        searchButton.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        searchButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         searchButton.setForeground(new java.awt.Color(255, 255, 255));
         searchButton.setText("Search");
         searchButton.setBorder(null);
         searchButton.addActionListener(this::searchButtonActionPerformed);
-        HeaderBG.add(searchButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(990, 40, 70, 30));
+        HeaderBG.add(searchButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(980, 30, 60, 30));
 
-        MainBG.add(HeaderBG, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1090, 90));
-
-        homeBtn.setText("Home");
+        homeBtn.setBackground(new java.awt.Color(153, 0, 0));
+        homeBtn.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        homeBtn.setForeground(new java.awt.Color(255, 255, 204));
+        homeBtn.setText("<");
+        homeBtn.setBorder(null);
         homeBtn.addActionListener(this::homeBtnActionPerformed);
-        MainBG.add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 110, 90, -1));
+        HeaderBG.add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 40, 30));
+
+        MainBG.add(HeaderBG, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1050, 90));
+        MainBG.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(-2, -4, 1050, 630));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(MainBG, javax.swing.GroupLayout.PREFERRED_SIZE, 1084, Short.MAX_VALUE)
+            .addComponent(MainBG, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(MainBG, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(MainBG, javax.swing.GroupLayout.DEFAULT_SIZE, 620, Short.MAX_VALUE)
         );
 
         pack();
@@ -279,50 +299,39 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
 
         String keyword = searchField.getText().trim();
 
-        if (keyword.isEmpty()) {
+    if (keyword.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+            "Please enter an item name.");
+        return;
+    }
 
-            JOptionPane.showMessageDialog(
-                this, "Please enter an item name."
-            );
+    int index = manager.searchMenu(keyword);
 
-            return;
-        }
+    if (index != -1) {
 
-        int index = manager.searchMenu(keyword);
+        menulist1.setSelectedIndex(index);
+        menulist1.ensureIndexIsVisible(index);
 
-        if (index != -1) {
+        OrderItem item = manager.getMenuItem(index);
 
-            menuTable.setRowSelectionInterval(index, index);
+        nameField.setText(item.getName());
+        priceField.setText(
+            String.format("%.2f", item.getPrice())
+        );
 
-            menuTable.scrollRectToVisible(
-                menuTable.getCellRect(index, 0, true)
-            );
+        statusLabel.setText("Menu item found: " + item.getName());
 
-            OrderItem item = manager.getMenuItem(index);
+    } else {
 
-            nameField.setText(item.getName());
+        menulist1.clearSelection();
+        nameField.setText("");
+        priceField.setText("");
 
-            priceField.setText(
-                String.valueOf(item.getPrice())
-            );
+        statusLabel.setText("Menu item not found.");
 
-            statusLabel.setText(
-                "Menu item found: " + item.getName()
-            );
-
-        } else {
-
-            menuTable.clearSelection();
-
-            nameField.setText("");
-            priceField.setText("");
-
-            statusLabel.setText("Menu item not found.");
-
-            JOptionPane.showMessageDialog(
-                this, "Item not found in available menu."
-            );
-        }
+        JOptionPane.showMessageDialog(this,
+            "Item not found in available menu.");
+    }
 
     }//GEN-LAST:event_searchButtonActionPerformed
 
@@ -332,106 +341,91 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
 
     private void undoButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_undoButtonActionPerformed
 
-        boolean success = manager.undo();
+    boolean success = manager.undo();
 
-        if (success) {
+    if (success) {
 
-            refreshTable();
+        refreshOrderList();
 
-            statusLabel.setText(
-                "Last operation successfully undone."
-            );
+        statusLabel.setText(
+            "Last operation successfully undone."
+        );
 
-        } else {
+    } else {
 
-            JOptionPane.showMessageDialog(
-                this, "There are no changes to undo."
-            );
-        }
+        JOptionPane.showMessageDialog(this,
+            "There are no changes to undo.");
+    }
 
     }//GEN-LAST:event_undoButtonActionPerformed
 
     private void removeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeButtonActionPerformed
 
-        int selectedRow = orderTable.getSelectedRow();
+    int selectedIndex = orderlist1.getSelectedIndex();
 
-        if (selectedRow == -1) {
+    if (selectedIndex == -1) {
+        JOptionPane.showMessageDialog(this,
+            "Please select an order to remove.");
+        return;
+    }
 
-            JOptionPane.showMessageDialog(
-                this, "Please select an order to remove."
-            );
+    boolean success = manager.removeOrder(selectedIndex);
 
-            return;
-        }
+    if (success) {
 
-        boolean success = manager.removeOrder(selectedRow);
+        refreshOrderList();
 
-        if (success) {
+        statusLabel.setText("Order removed successfully.");
 
-            refreshTable();
+    } else {
 
-            statusLabel.setText("Order removed successfully.");
-
-        } else {
-
-            JOptionPane.showMessageDialog(
-                this, "Unable to remove order."
-            );
-        }
+        JOptionPane.showMessageDialog(this,
+            "Unable to remove order.");
+    }
 
     }//GEN-LAST:event_removeButtonActionPerformed
 
     private void addButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButtonActionPerformed
+    
+    int selectedIndex = menulist1.getSelectedIndex();
 
-        int selectedRow = menuTable.getSelectedRow();
+    if (selectedIndex == -1) {
+        JOptionPane.showMessageDialog(this,
+            "Please select a product from the menu.");
+        return;
+    }
 
-        if (selectedRow == -1) {
+    OrderItem item = manager.getMenuItem(selectedIndex);
 
-            JOptionPane.showMessageDialog(
-                this, "Please select a product from the menu."
-            );
+    if (item == null) {
+        JOptionPane.showMessageDialog(this,
+            "Invalid menu selection.");
+        return;
+    }
 
-            return;
-        }
+    // Pass the OrderItem object instead of three separate values
+    boolean success = manager.addOrder(item);
 
-        OrderItem item = manager.getMenuItem(selectedRow);
+    if (success) {
 
-        if (item == null) {
+        refreshOrderList();
 
-            JOptionPane.showMessageDialog(
-                this, "Invalid menu selection."
-            );
+        nameField.setText("");
+        priceField.setText("");
+        searchField.setText("");
 
-            return;
-        }
+        menulist1.clearSelection();
 
-        boolean success = manager.addOrder(
-            item.getName(),
-            item.getPrice(),
-            item.getCategory()
+        statusLabel.setText(
+            "Successfully added: " + item.getName()
         );
 
-        if (success) {
+    } else {
 
-            refreshTable();
-
-            nameField.setText("");
-            priceField.setText("");
-            searchField.setText("");
-
-            menuTable.clearSelection();
-
-            statusLabel.setText(
-                "Successfully added: " + item.getName()
-            );
-
-        } else {
-
-            JOptionPane.showMessageDialog(
-                this, "Order list or undo history is full."
-            );
-        }
-
+        JOptionPane.showMessageDialog(this,
+            "Order list or undo history is full.");
+    }
+    
     }//GEN-LAST:event_addButtonActionPerformed
 
     private void priceFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_priceFieldActionPerformed
@@ -444,9 +438,11 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
 
     private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
 
-    new Home().setVisible(true);
+    Home home = new Home();
+    home.setLocationRelativeTo(null);
+    home.setVisible(true);
+
     this.dispose();
-    
     }//GEN-LAST:event_homeBtnActionPerformed
 
     /**
@@ -459,20 +455,25 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
         try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+        for (javax.swing.UIManager.LookAndFeelInfo info :
+                javax.swing.UIManager.getInstalledLookAndFeels()) {
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CafeteriaUndoOrderSystem().setVisible(true));
+            if ("Nimbus".equals(info.getName())) {
+                javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                break;
+            }
+        }
+
+    } catch (Exception ex) {
+        ex.printStackTrace();
     }
+
+    java.awt.EventQueue.invokeLater(() -> {
+        CafeteriaUndoOrderSystem frame = new CafeteriaUndoOrderSystem();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    });
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel HeaderBG;
@@ -481,15 +482,16 @@ public class CafeteriaUndoOrderSystem extends javax.swing.JFrame {
     private javax.swing.JButton homeBtn;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable menuTable;
+    private javax.swing.JScrollPane menuScroll;
+    private javax.swing.JList<String> menulist1;
     private javax.swing.JTextField nameField;
     private javax.swing.JLabel nameLabel;
-    private javax.swing.JTable orderTable;
+    private javax.swing.JScrollPane orderScroll;
+    private javax.swing.JList<String> orderlist1;
     private javax.swing.JTextField priceField;
     private javax.swing.JLabel priceLabel;
     private javax.swing.JButton removeButton;
